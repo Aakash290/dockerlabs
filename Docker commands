@@ -1,0 +1,7 @@
+docker run -d -e MYSQL_ROOT_PASSWORD=root MySQL         =  -d for run container in detached mode
+
+docker build -t [image name] .[your dockerfile] 
+
+docker run -d -p --name [container name] [image name]
+
+docker exec -it [container ID] bash     talk to your container 
