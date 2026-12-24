@@ -8,12 +8,4 @@ docker exec -it [container ID] bash     talk to your container
 
 
 variable for database
-docker run -d `
-  --name mysql-db `
-  --network net1 `
-  -e MYSQL_ROOT_PASSWORD='YOUR_ROOT_PASSWORD' `
-  -e MYSQL_DATABASE=two_tier_db `
-  -e MYSQL_USER=appuser `
-  -e MYSQL_PASSWORD='YOUR_APP_PASSWORD' `
-  -p 3306:3306 `
-  mysql:8.0
+docker run -d --name mysql-db --network net1  -v mysql-data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=Root@123   -e MYSQL_DATABASE=two_tier_db   -e MYSQL_USER=appuser  -e MYSQL_PASSWORD=App@123  -p 3306:3306   mysql
